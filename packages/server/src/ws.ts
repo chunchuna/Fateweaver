@@ -95,9 +95,13 @@ function handleMessage(socket: WebSocket, state: SocketState, msg: ClientMessage
         return;
       }
       const room = createRoom(msg.ruleset, !!msg.solo);
+      if (msg.solo) {
+        room.phase = 'playing';
+        room.prevPhase = 'playing';
+      }
       enterRoom(socket, state, room, msg.identity, undefined);
       if (msg.solo) {
-        room.setPhase('playing', '单人模式已开团，配置 AI 后即可开始冒险。');
+        room.pushEvent({ type: 'system', text: '单人模式已开团。在 GM 面板配置 AI 后即可开始冒险。' });
       }
       return;
     }
@@ -163,7 +167,19 @@ function handleMessage(socket: WebSocket, state: SocketState, msg: ClientMessage
         channel: msg.channel === 'ooc' ? 'ooc' : 'ic',
         text,
       });
-      if (msg.channel === 'ic') scheduleAutoAi(room);
+      if (msg.channel === 'ic') {
+        if (room.aiConfig?.autoTrigger) {
+          scheduleAutoAi(room);
+        } else if (
+          // 无 AI 自动叙事时：当前回合玩家 IC 发言后按座次自动轮转
+          room.phase === 'playing' &&
+          room.turn.enabled &&
+          room.currentTurnSeatId() === seatId &&
+          room.turn.order.length > 1
+        ) {
+          room.nextTurn(null, '');
+        }
+      }
       return;
     }
 
