@@ -10,6 +10,9 @@
   "scripts": {
     "dev": "concurrently -n server,client -c blue,magenta \"npm run dev -w @fateweaver/server\" \"npm run dev -w @fateweaver/client\"",
     "build": "npm run build -w @fateweaver/client",
+    "build:pages": "VITE_BASE_PATH=/Fateweaver/ npm run build -w @fateweaver/client",
+    "build:prod": "npm run build -w @fateweaver/client",
+    "start": "NODE_ENV=production npm run start -w @fateweaver/server",
     "test": "npm run test -w @fateweaver/server",
     "check": "npm run check -w @fateweaver/server && npm run check -w @fateweaver/client"
   },

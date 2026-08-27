@@ -1,0 +1,15 @@
+# Render 一键全栈部署（推荐用于在线测试）
+# 在 https://dashboard.render.com 连接本 GitHub 仓库后自动识别此文件
+services:
+  - type: web
+    name: fateweaver
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build:prod
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 20

@@ -6,6 +6,8 @@
   let ruleset = $state<Ruleset>('coc7e');
   let joinCode = $state('');
   let busy = $derived(game.status === 'connecting' || game.status === 'reconnecting');
+  const onGithubPages = $derived(location.hostname === 'chunchuna.github.io');
+  const wsConfigured = Boolean(import.meta.env.VITE_WS_URL);
 
   function commitNickname(): void {
     game.setNickname(nickname);
@@ -35,6 +37,20 @@
       </h1>
       <p class="mt-3 text-sm text-slate-400">命运织机 · AI 主持的网页跑团 · CoC 7e / DnD 5e</p>
     </header>
+
+    {#if onGithubPages && !wsConfigured}
+      <div class="card-dark mb-6 border-amber-800/50 bg-amber-950/30 p-4 text-sm text-amber-200">
+        <p class="font-medium">GitHub Pages 仅托管前端页面</p>
+        <p class="mt-1 text-amber-200/80">
+          联机需要 WebSocket 后端。请先在
+          <a class="underline" href="https://dashboard.render.com" target="_blank" rel="noreferrer">Render</a>
+          连接本仓库部署后端，然后在 GitHub 仓库 Settings → Secrets → Actions 添加
+          <code class="rounded bg-black/30 px-1">FATEWEAVER_WS_URL</code>（例如
+          <code class="rounded bg-black/30 px-1">wss://你的服务.onrender.com/ws</code>），重新运行 Deploy 工作流。
+        </p>
+        <p class="mt-2 text-amber-200/70">更简单：直接使用 Render 提供的全栈地址（前后端一体），无需 GitHub Pages。</p>
+      </div>
+    {/if}
 
     <div class="card-dark mb-6 p-5">
       <label class="label-dark" for="nickname">你的昵称（免注册，保存在本机）</label>

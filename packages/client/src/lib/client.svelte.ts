@@ -105,6 +105,8 @@ class GameClient {
   // ---- 连接管理 ----
 
   private wsUrl(): string {
+    const configured = import.meta.env.VITE_WS_URL as string | undefined;
+    if (configured) return configured.replace(/\/$/, '');
     const proto = location.protocol === 'https:' ? 'wss' : 'ws';
     return `${proto}://${location.host}/ws`;
   }

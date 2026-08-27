@@ -16,6 +16,26 @@ npm run dev
 
 打开浏览器 → 输入昵称 → 创建房间（或「单人模式一键开团」）→ 把 6 位房间码发给朋友 → 房主在 **GM 面板** 配置 AI → 开始游戏。
 
+## 在线部署（测试）
+
+GitHub Pages **只能托管静态前端**，跑团所需的 WebSocket 房间服务必须另有一个 Node 后端。
+
+### 方案 A：Render 全栈（推荐，一条链接即可玩）
+
+1. 打开 [Render Dashboard](https://dashboard.render.com) → **New** → **Blueprint**（或 Web Service）
+2. 连接 GitHub 仓库 `chunchuna/Fateweaver`，Render 会自动读取根目录 `render.yaml`
+3. 部署完成后访问 Render 提供的地址（如 `https://fateweaver-xxxx.onrender.com`），前后端一体，**无需额外配置**
+
+> 免费套餐约 15 分钟无访问会休眠，首次打开需等待约 30–60 秒唤醒。
+
+### 方案 B：GitHub Pages 前端 + Render 后端
+
+1. 按方案 A 部署 Render 后端，记下地址
+2. 在 GitHub 仓库 **Settings → Secrets and variables → Actions** 添加：
+   - `FATEWEAVER_WS_URL` = `wss://你的服务.onrender.com/ws`
+3. 在 **Settings → Pages** 中，Source 选择 **GitHub Actions**
+4. 推送代码后 Actions 会自动部署；访问 **https://chunchuna.github.io/Fateweaver/**
+
 其他命令：
 
 ```bash
