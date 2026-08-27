@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink-950: #0c0a12;
+  --color-ink-900: #131020;
+  --color-ink-850: #191529;
+  --color-ink-800: #201a33;
+  --color-ink-700: #2c2545;
+  --color-ink-600: #3d3460;
+  --color-arcane-400: #a78bfa;
+  --color-arcane-500: #8b5cf6;
+  --color-arcane-600: #7c3aed;
+  --color-ember-400: #fbbf24;
+  --color-ember-500: #f59e0b;
+  --color-blood-500: #ef4444;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--color-ink-950);
+  color: #e5e1f0;
+  font-family:
+    'PingFang SC',
+    'Hiragino Sans GB',
+    'Microsoft YaHei',
+    'Noto Sans CJK SC',
+    system-ui,
+    sans-serif;
+}
+
+#app {
+  height: 100%;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-600) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-600);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.15s;
+  cursor: pointer;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+@utility btn-primary {
+  background: var(--color-arcane-600);
+  color: white;
+  &:hover {
+    background: var(--color-arcane-500);
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@utility btn-ghost {
+  background: var(--color-ink-800);
+  color: #cfc8e8;
+  border-color: var(--color-ink-600);
+  &:hover {
+    background: var(--color-ink-700);
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@utility btn-danger {
+  background: #7f1d1d;
+  color: #fecaca;
+  &:hover {
+    background: #991b1b;
+  }
+}
+
+@utility input-dark {
+  background: var(--color-ink-900);
+  border: 1px solid var(--color-ink-600);
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.875rem;
+  color: #e5e1f0;
+  width: 100%;
+  &:focus {
+    outline: 2px solid var(--color-arcane-600);
+    outline-offset: -1px;
+  }
+  &::placeholder {
+    color: #6b6485;
+  }
+}
+
+@utility card-dark {
+  background: var(--color-ink-900);
+  border: 1px solid var(--color-ink-700);
+  border-radius: 0.75rem;
+}
+
+@utility label-dark {
+  display: block;
+  font-size: 0.75rem;
+  color: #9d94bd;
+  margin-bottom: 0.25rem;
+}

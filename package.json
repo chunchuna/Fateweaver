@@ -1,0 +1,22 @@
+{
+  "name": "fateweaver",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Fateweaver — AI 主持的网页跑团游戏（本地版）",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,magenta \"npm run dev -w @fateweaver/server\" \"npm run dev -w @fateweaver/client\"",
+    "build": "npm run build -w @fateweaver/client",
+    "test": "npm run test -w @fateweaver/server",
+    "check": "npm run check -w @fateweaver/server && npm run check -w @fateweaver/client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
